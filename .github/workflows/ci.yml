@@ -1,0 +1,31 @@
+name: CI frontend
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v5
+
+      - name: Node instellen
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Packages installeren
+        run: npm ci
+
+      - name: Code controleren (lint)
+        run: npm run lint --if-present
+
+      - name: Tests draaien
+        run: npm test --if-present
+
+      - name: Applicatie bouwen
+        run: npm run build

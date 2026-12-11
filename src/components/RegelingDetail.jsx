@@ -6,8 +6,6 @@ export default function RegelingDetail({ regelingId, onTerug }) {
   const [fout, setFout] = useState(null)
 
   useEffect(() => {
-    setLaden(true)
-    setFout(null)
     fetch(`http://localhost:8080/api/regelingen/${regelingId}`)
       .then((res) => {
         if (res.status === 404) throw new Error('niet-gevonden')

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-export default function Regelingenoverzicht({ optieIds, onOpnieuw }) {
+export default function Regelingenoverzicht({ optieIds, onKies, onOpnieuw }) {
   const [regelingen, setRegelingen] = useState([])
   const [laden, setLaden] = useState(true)
   const [fout, setFout] = useState(null)
@@ -65,6 +65,10 @@ export default function Regelingenoverzicht({ optieIds, onOpnieuw }) {
                 <strong>{regeling.naam}</strong>
                 <br />
                 <small>{regeling.onderwerp}</small>
+                <br />
+                <button onClick={() => onKies(regeling.id)} style={{ marginTop: '8px' }}>
+                  Bekijk details
+                </button>
               </li>
             ))}
           </ul>
